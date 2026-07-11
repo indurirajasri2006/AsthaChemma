@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ashta Chamma</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="startScreen" class="start-screen">
+      <div class="start-panel panel">
+        <div class="start-header">
+          <p class="eyebrow">Start Game</p>
+          <h1>Ashta Chamma</h1>
+        </div>
+        <p class="start-copy">Choose the number of players, then begin the spiral race to the center.</p>
+        <label class="start-field">
+          <span>Human Players</span>
+          <select id="playerCountSelect">
+            <option value="2">2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4" selected>4 Players</option>
+          </select>
+        </label>
+        <label class="start-field">
+          <span>Computer Players</span>
+          <select id="cpuCountSelect">
+            <option value="1">1 Computer</option>
+            <option value="2">2 Computers</option>
+            <option value="3" selected>3 Computers</option>
+          </select>
+        </label>
+        <button id="startBtn" class="primary-btn">Start All Human Players</button>
+        <button id="startAIBtn" class="ghost-btn">Start 1 Human + Computer(s) - Human Goes First</button>
+  
+      </div>
+    </div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Ashta Chamma</p>
+          <h1>Spiral Race</h1>
+        </div>
+        <span id="turnBadge" class="badge">Player 1</span>
+      </header>
+
+      <section class="game-area">
+        <aside class="panel controls-panel">
+          <section class="legend-card panel">
+            <h2>Players</h2>
+            <div class="player-row player-1" data-player-id="1">
+              <span class="player-label"><span class="dot p1"></span>Player 1</span>
+              <div class="player-tokens">
+                <span class="mini-piece p1" data-token-slot="0"></span>
+                <span class="mini-piece p1" data-token-slot="1"></span>
+                <span class="mini-piece p1" data-token-slot="2"></span>
+                <span class="mini-piece p1" data-token-slot="3"></span>
+              </div>
+            </div>
+            <div class="player-row player-2" data-player-id="2">
+              <span class="player-label"><span class="dot p2"></span>Player 2</span>
+              <div class="player-tokens">
+                <span class="mini-piece p2" data-token-slot="0"></span>
+                <span class="mini-piece p2" data-token-slot="1"></span>
+                <span class="mini-piece p2" data-token-slot="2"></span>
+                <span class="mini-piece p2" data-token-slot="3"></span>
+              </div>
+            </div>
+            <div class="player-row player-3" data-player-id="3">
+              <span class="player-label"><span class="dot p3"></span>Player 3</span>
+              <div class="player-tokens">
+                <span class="mini-piece p3" data-token-slot="0"></span>
+                <span class="mini-piece p3" data-token-slot="1"></span>
+                <span class="mini-piece p3" data-token-slot="2"></span>
+                <span class="mini-piece p3" data-token-slot="3"></span>
+              </div>
+            </div>
+            <div class="player-row player-4" data-player-id="4">
+              <span class="player-label"><span class="dot p4"></span>Player 4</span>
+              <div class="player-tokens">
+                <span class="mini-piece p4" data-token-slot="0"></span>
+                <span class="mini-piece p4" data-token-slot="1"></span>
+                <span class="mini-piece p4" data-token-slot="2"></span>
+                <span class="mini-piece p4" data-token-slot="3"></span>
+              </div>
+            </div>
+          </section>
+
+          <div class="dice-card">
+            <p class="mini-label">Dice</p>
+            <div class="dice-face" id="diceFace">?</div>
+            <button id="rollBtn" class="primary-btn">Roll Dice</button>
+            <button id="autoBtn" class="ghost-btn">Auto Play</button>
+            <button id="resetBtn" class="ghost-btn">Reset</button>
+            <button id="newGameBtn" class="ghost-btn hidden">Start New Game</button>
+            <p id="statusText" class="status-text">Press Roll Dice to begin.</p>
+            <div id="aiDebug" class="ai-debug" aria-live="polite"></div>
+          </div>
+        </aside>
+
+        <section class="panel board-panel">
+          <div class="board-header">
+            <div>
+              <p class="mini-label">Board</p>
+              <h2>5 × 5 spiral path</h2>
+            </div>
+            <p class="board-note">Safe boxes are marked with stars.</p>
+          </div>
+          <div id="board" class="board" aria-label="Ashta Chamma board"></div>
+          <p id="boardHint" class="board-hint" aria-live="polite"></p>
+          <div id="tokenBank" class="token-bank"></div>
+        </section>
+
+        <aside class="panel rules-panel">
+          <section class="rules-card panel">
+            <h2>Rules</h2>
+            <ul>
+              <li>Roll 1, 2, 3, 4 or 8.</li>
+              <li>After rolling, tap one of your tokens to move it.</li>
+              <li>If a token is selected before rolling, it will move when you roll.</li>
+              <li>Roll 4 to enter a token from home.</li>
+              <li>Roll 4 gives an extra turn.</li>
+              <li>Capture an opponent on unsafe squares.</li>
+              <li>The target cell (2,2) is safe and cannot be captured.</li>
+              <li>No stage 2 entry until a capture occurs.</li>
+              <li>Stage 1 loops back around home until stage 2 is unlocked.</li>
+              <li>First player with 4 tokens at center wins.</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
